@@ -1,0 +1,36 @@
+
+.table-responsive{
+  width: 100%;
+  overflow-x: auto;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 52px;
+  box-sizing: border-box;
+}
+
+.action-buttons button {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.no-data {
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+  color: #888;
+}
+
+.action-buttons button:hover {
+  background-color: rgba(0,0,0,0.05);
+}
+

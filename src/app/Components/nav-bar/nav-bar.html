@@ -1,0 +1,38 @@
+<!-- <mat-toolbar>
+
+    <span class="logo">Gym Management App</span>
+    <span class="example-spacer"></span>
+    <button class="me-1" routerLink="user-form" matButton="tonal">user-form</button>
+    <button class="ms-1 me-2" routerLink="users-list" matButton="tonal">Trainees-List</button>
+
+</mat-toolbar> -->
+
+<!-- <nav mat-tab-nav-bar>
+
+    <a mat-tab-link routerLink="user-form"> Trainee-Form </a>
+    <a mat-tab-link routerLink="users-list"> Trainees-List </a>
+</nav> -->
+<div class="nav-container">
+    <a class="logo" routerLink="/">
+        <!-- <mat-icon>school</mat-icon> -->
+        Gym Management
+    </a>
+    <nav mat-tab-nav-bar [tabPanel]="tabPanel" class="custom-nav">
+
+        <!-- Navigation Tabs -->
+        <a mat-tab-link class="custom-link" routerLink="user-form" routerLinkActive="selected-tab"
+            #rla1="routerLinkActive" [active]="rla1.isActive">
+            Trainee Form
+        </a>
+
+        <a mat-tab-link class="custom-link" routerLink="users-list" routerLinkActive="selected-tab"
+            #rla2="routerLinkActive" [active]="rla2.isActive">
+            Trainees List
+        </a>
+
+    </nav>
+</div>
+
+<mat-tab-nav-panel #tabPanel>
+    <router-outlet></router-outlet>
+</mat-tab-nav-panel>

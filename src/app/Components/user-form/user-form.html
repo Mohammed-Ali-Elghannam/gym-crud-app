@@ -1,0 +1,172 @@
+<div class="registeration-form m-3 p-4">
+        <form [formGroup]="userForm">
+                <div class="row">
+
+                        <!-- <div class="col-md-6">
+                                <mat-form-field>
+                                        <button mat-raised-button color="primary" (click)="onFileSelected($event)">
+                                                Upload Image
+                                        </button>
+                                        
+                                </mat-form-field>
+                        </div> -->
+
+                        <div class="col-md-6">
+                                <mat-form-field appearance="outline">
+                                        <mat-label>FirstName</mat-label>
+                                        <input formControlName="firstName" matInput>
+                                </mat-form-field>
+                        </div>
+
+                        <div class="col-md-6">
+                                <mat-form-field appearance="outline">
+                                        <mat-label>LastName</mat-label>
+                                        <input formControlName="lastName" matInput>
+                                </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                                <mat-form-field appearance="outline">
+                                        <mat-label>Email</mat-label>
+                                        <input formControlName="email" matInput>
+                                </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                                <mat-form-field appearance="outline">
+                                        <mat-label>Phone</mat-label>
+                                        <input formControlName="phone" matInput>
+
+                                </mat-form-field>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                                <mat-form-field appearance="outline">
+                                        <mat-label>Weight</mat-label>
+                                        <input formControlName="weight" type="number" matInput>
+                                        <mat-hint>Unit is Kilograms</mat-hint>
+                                </mat-form-field>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                                <mat-form-field appearance="outline">
+                                        <mat-label>Height</mat-label>
+                                        <input [readOnly]="!this.userForm.value?.weight" formControlName="height"
+                                                type="number" matInput>
+                                        <mat-hint>Unit is Meters</mat-hint>
+                                </mat-form-field>
+                        </div>
+
+                        <div class="col-md-6">
+                                <mat-form-field appearance="outline">
+                                        <mat-label>BMI</mat-label>
+                                        <input readonly formControlName="bmi" type="number" matInput>
+
+                                </mat-form-field>
+                        </div>
+
+                        <div class="col-md-6">
+                                <mat-form-field appearance="outline">
+                                        <mat-label>BMI Result</mat-label>
+                                        <input readonly formControlName="bmiResult" type="text" matInput>
+
+                                </mat-form-field>
+                        </div>
+
+                        <div class="col-md-6">
+                                <mat-radio-group formControlName="requireTrineer" class="example-radio-group">
+                                        <label class="mt-2" id="example-radio-group-label">Do you require a trinee
+                                                ?</label>
+                                        @for (opt of options; track opt) {
+                                        <mat-radio-button class="example-radio-button"
+                                                [value]="opt">{{opt}}</mat-radio-button>
+                                        }
+                                </mat-radio-group>
+                        </div>
+                        <div class="col-md-6">
+                                <mat-radio-group formControlName="gender" class="example-radio-group">
+                                        <label class="mt-2" id="example-radio-group-label">Select Gender</label>
+                                        @for (opt of genders; track opt) {
+                                        <mat-radio-button class="example-radio-button"
+                                                [value]="opt">{{opt}}</mat-radio-button>
+                                        }
+                                </mat-radio-group>
+                        </div>
+                        <div class="col-md-6">
+                                <mat-form-field appearance="outline">
+                                        <mat-label>Select Package</mat-label>
+                                        <mat-select formControlName="package">
+                                                @for (package of packages; track package) {
+                                                <mat-option [value]="package">{{package}}</mat-option>
+                                                }
+                                        </mat-select>
+                                </mat-form-field>
+                        </div>
+                        <div class="col-md-6">
+                                <mat-form-field appearance="outline">
+                                        <mat-label>Which of the following is important to you ?</mat-label>
+                                        <mat-select formControlName="important" multiple>
+                                                @for (important of importantList; track important) {
+                                                <mat-option [value]="important">{{important}}</mat-option>
+                                                }
+                                        </mat-select>
+                                </mat-form-field>
+                        </div>
+
+                        <div class="col-md-6">
+                                <mat-radio-group formControlName="beenGymBefore" class="example-radio-group">
+                                        <label id="example-radio-group-label">Have been to Gym before
+                                                ?</label>
+                                        @for (gymOpt of options; track gymOpt) {
+                                        <mat-radio-button class="example-radio-button"
+                                                [value]="gymOpt">{{gymOpt}}</mat-radio-button>
+                                        }
+                                </mat-radio-group>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                                <mat-form-field appearance="outline" class="mt-2">
+                                        <mat-label>Enquiry date</mat-label>
+                                        <input formControlName="enquiryDate" matInput [matDatepicker]="picker">
+                                        <mat-hint>MM/DD/YYYY</mat-hint>
+                                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                        <mat-datepicker #picker></mat-datepicker>
+                                </mat-form-field>
+                        </div>
+
+                        <!-- Image Upload (Same structure as your example) -->
+                        <div class="col-md-6">
+                                <mat-form-field appearance="outline" class="w-100">
+                                        <mat-label>Image</mat-label>
+
+                                        <!-- This is the visible input showing file name -->
+                                        <input matInput formControlName="image" [value]="selectedFileName"
+                                                placeholder="Choose an image" readonly />
+
+                                        <!-- Upload button -->
+                                        <button mat-icon-button matSuffix class="btn-small" (click)="fileInput.click()">
+                                                <mat-icon>upload</mat-icon>
+                                        </button>
+
+                                        <!-- Hidden file input -->
+                                        <input type="file" hidden #fileInput accept="image/*"
+                                                (change)="onFileSelected($event)" />
+                                </mat-form-field>
+                        </div>
+
+
+                </div>
+
+                <div class="d-flex gap-4">
+                        @if (!isUpdated) {
+                        <button class="mt-3 my-btn" (click)="onSubmit()" matButton="outlined"
+                                type="submit">Submit</button>
+                        }
+                        @if (isUpdated) {
+                        <button class="mt-3 my-btn" (click)="onUpdate()" matButton="outlined"
+                                type="button">Update</button>
+                        <button class="mt-3 my-btn" (click)="onCancelUpdate()" matButton="outlined"
+                                type="button">Cancel</button>
+                        }
+                </div>
+
+
+
+        </form>
+</div>

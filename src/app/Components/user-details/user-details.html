@@ -1,0 +1,76 @@
+@if(user){
+<div class="user-details-container mat-elevation-z4">
+
+  <h2 class="title">
+    <mat-icon color="red">person</mat-icon>
+    User Details
+  </h2>
+
+  <div class="details-grid">
+    <mat-card class="detail-card">
+
+      <mat-card-content>
+
+        <div class="img-container">
+          <img [src]="user.image||'imgs/person.jpg'" alt="person-pic">
+        </div>
+
+        <div class="detail-row">
+          <strong>First Name : - </strong> {{ user.firstName }}
+        </div>
+        <div class="detail-row">
+          <strong>Last Name : - </strong> {{ user.lastName }}
+        </div>
+        <div class="detail-row">
+          <strong>Email : - </strong> {{ user.email }}
+        </div>
+        <div class="detail-row">
+          <strong>Phone : - </strong> {{ user.phone }}
+        </div>
+        <div class="detail-row">
+          <strong>Gender : - </strong> {{ user.gender }}
+        </div>
+
+        <div class="detail-row">
+          <strong>Weight : - </strong> {{ user.weight }}
+        </div>
+
+        <div class="detail-row">
+          <strong>Height : - </strong> {{ user.height }}
+        </div>
+
+        <div class="detail-row">
+          <strong>Package : - </strong> {{ user.package }}
+        </div>
+        <div class="detail-row">
+          <strong>BMI Result : - </strong> {{ user.bmiResult }}
+        </div>
+        <div class="detail-row">
+          <strong>Enquiry Date : - </strong> {{ user.enquiryDate }}
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="actions-card">
+      <mat-card-content>
+        <h3 class="title">Actions</h3>
+        <div class="action-buttons">
+          <button class="my-btn" matButton="outlined" (click)="onEdit(user.id)">
+            Edit
+          </button>
+          <button class="my-btn" matButton="outlined" (click)="onDelete(user.id)">
+            Delete
+          </button>
+          <button class="my-btn" matButton="outlined" routerLink="/users-list">
+            Back to List
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+}@else {
+<ng-template>
+  <p>User not found</p>
+</ng-template>
+}

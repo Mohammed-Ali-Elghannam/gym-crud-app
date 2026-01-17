@@ -1,0 +1,19 @@
+<!-- <h2 mat-dialog-title>Delete User</h2>
+<mat-dialog-content class="mat-typography">
+  <p>Are You Sure to delete this user ?</p>
+
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton mat-dialog-close>No</button>
+  <button matButton [mat-dialog-close]="true" cdkFocusInitial>Yes</button>
+</mat-dialog-actions> -->
+
+
+<h2 mat-dialog-title>{{ data.title || 'Confirm' }}</h2>
+<mat-dialog-content>
+        <p>{{ data.message || 'Are you sure?' }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+        <button mat-button mat-dialog-close="cancel">Cancel</button>
+        <button mat-flat-button color="warn" [mat-dialog-close]="'confirm'">Delete</button>
+</mat-dialog-actions>
