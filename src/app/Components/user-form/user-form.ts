@@ -223,7 +223,7 @@ export class UserForm implements OnInit {
 
   fillFormToUpdate(user: User) {
     this.userForm.setValue({
-      image: user.image,
+      image: user.image || '',
       firstName: user.firstName,
       lastName: user.lastName,
       email: user.email,

@@ -54,6 +54,7 @@ export class UserDetails implements OnInit {
     this.users = JSON.parse(usersData);
 
     this.user = this.users.find((u: User) => u.id === userId);
+    console.log('userdate',this.user);
 
     if (!this.user) {
       console.error('User not found with id:', userId);
